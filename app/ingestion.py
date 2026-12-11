@@ -26,6 +26,8 @@ import chromadb
 from sentence_transformers import SentenceTransformer
 from chromadb.config import Settings
 
+from .config import CHROMA_PERSIST_DIR, COLLECTION_NAME, EMBED_MODEL
+
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
@@ -45,10 +47,6 @@ SECTION_HEADING_RE = re.compile(
     r"^(?:chapter|section|part|annex)?\s*(\d+(?:\.\d+)*)[.\s]+(.+)$",
     re.IGNORECASE | re.MULTILINE,
 )
-
-CHROMA_PERSIST_DIR = os.getenv("CHROMA_PERSIST_DIR", "./chroma_db")
-COLLECTION_NAME = "rbi_publications"
-EMBED_MODEL = "all-MiniLM-L6-v2"
 
 # Chunking defaults tuned for policy-heavy RBI prose.
 SECTION_SUBCHUNK_WORDS = 240

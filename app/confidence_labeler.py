@@ -14,7 +14,7 @@ import math
 import logging
 import re
 from typing import Optional
-from hallucination_detector import check_entailment
+from .hallucination_detector import check_entailment
 
 logger = logging.getLogger(__name__)
 

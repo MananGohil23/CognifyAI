@@ -14,7 +14,7 @@ from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer, CrossEncoder
 from openai import OpenAI
 
-from ingestion import get_collection, get_embedder
+from .ingestion import get_collection, get_embedder
 
 logger = logging.getLogger(__name__)
 

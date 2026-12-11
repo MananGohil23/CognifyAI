@@ -520,16 +520,16 @@ def run_full_pipeline(
 
     Returns the full audit report dict.
     """
-    from rag_pipeline import (
+    from .rag_pipeline import (
         retrieve_dense,
         retrieve_sparse,
         reciprocal_rank_fusion,
         rerank,
         generate_with_attribution,
     )
-    from hallucination_detector import verify_claims
-    from brd_engine import validate_brd
-    from ingestion import get_collection, get_embedder
+    from .hallucination_detector import verify_claims
+    from .brd_engine import validate_brd
+    from .ingestion import get_collection, get_embedder
 
     def _normalize_chunk(hit: dict) -> dict:
         meta = hit.get("metadata", {})

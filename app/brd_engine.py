@@ -16,9 +16,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from hallucination_detector import check_entailment
-from ingestion import extract_text, get_collection, get_embedder
-from rag_pipeline import rerank, retrieve_dense
+from .hallucination_detector import check_entailment
+from .ingestion import extract_text, get_collection, get_embedder
+from .rag_pipeline import rerank, retrieve_dense
 
 logger = logging.getLogger(__name__)
 

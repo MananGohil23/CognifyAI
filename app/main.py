@@ -3,12 +3,12 @@ main.py — P6: AI Hallucination Confidence Labeler
 FastAPI application exposing confidence labeling, Q&A evaluation, and RAG endpoints.
 """
 
-from ingestion import get_collection
-from brd_engine import validate_brd
-from trust_gate import run_full_pipeline
-from ingestion import ingest_document
-from confidence_labeler import evaluate_qa_reliability
-from sample_data import SAMPLE_SCENARIOS
+from .config import UPLOADS_DIR, WEB_DIR
+from .brd_engine import validate_brd
+from .trust_gate import run_full_pipeline
+from .ingestion import get_collection, ingest_document
+from .confidence_labeler import evaluate_qa_reliability
+from .sample_data import SAMPLE_SCENARIOS
 
 import logging
 import tempfile
@@ -21,10 +21,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
-from dotenv import load_dotenv
-
-# Load environment variables
-load_dotenv(override=True)
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -43,10 +39,8 @@ app.add_middleware(
 )
 
 # Serve only user-uploaded source files (never the project root / .env / source).
-static_dir = Path(__file__).parent
-uploads_dir = static_dir / "uploads"
-uploads_dir.mkdir(parents=True, exist_ok=True)
-app.mount("/static/uploads", StaticFiles(directory=uploads_dir), name="static-uploads")
+UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/static/uploads", StaticFiles(directory=UPLOADS_DIR), name="static-uploads")
 
 # In-memory report store
 _reports: dict[str, dict] = {}
@@ -92,7 +86,7 @@ class QueryResponse(BaseModel):
 @app.get("/")
 async def root():
     """Serve the main UI (index.html)."""
-    index_path = Path(__file__).parent / "index.html"
+    index_path = WEB_DIR / "index.html"
     if index_path.exists():
         return FileResponse(index_path, media_type="text/html")
     return JSONResponse({"error": "index.html not found"}, status_code=404)
@@ -164,7 +158,7 @@ async def ingest_endpoint(
         tmp_path = tmp.name
 
     # Save a persistent copy for clickable source links.
-    source_path = uploads_dir / safe_filename
+    source_path = UPLOADS_DIR / safe_filename
     source_path.write_bytes(content)
     source_url = f"/static/uploads/{quote(safe_filename)}"
 

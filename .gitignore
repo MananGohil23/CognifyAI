@@ -1,10 +1,28 @@
 # Secrets
 .env
+.env.*
+!.env.example
 
-# Python cache/artifacts
+# Python cache / build artifacts
 __pycache__/
 *.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
-# Local vector store and uploaded source files
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Runtime data (vector store + uploaded source files)
+data/
 chroma_db/
 uploads/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
